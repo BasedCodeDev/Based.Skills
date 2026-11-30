@@ -1,0 +1,39 @@
+---
+name: close
+description: Close a verified feature through architectural decision capture, topology-preserving rebase, a local merge commit, and verified cleanup. Use for $based:close or the closeout stage of /based-code.
+---
+
+# Close the verified feature
+
+An invocation of this stage, directly or through the full workflow, requests a local rebase and one merge commit on the target for this feature, followed by cleanup. Identify the feature, target, their checkouts, and the user's retention choices. Use native Git and the host's available session controls. Keep operations local. A remote update requires a separate request.
+
+## Resume or prepare
+
+Inspect `git worktree list --porcelain`, branch tips, status, and in-progress operations. Keep a small recovery record in the surviving target checkout's locally ignored scratch directory, keyed by this feature and worktree. Record the checkout identities, intended merge mode (`--no-ff`), previous target tip, verified feature tip, check results, owned working-file paths, and restoration and cleanup progress. Add the merge commit ID once verified. Put the path in the current session. Read the record on retry. Confirm identities and ancestry from Git before acting on it.
+
+On retry, locate the recorded merge on the target’s first-parent history. If interrupted before saving its ID, use `git log --first-parent --merges --format='%H %P' <target>` to find the commit with the saved target tip as its first parent and the verified feature tip as its second. Verify the full parent list and tree as described below. Save the merge ID and resume outstanding restoration and cleanup, even if the target has since advanced.
+
+For an older closeout with a confirmed fast-forward, verify that the recorded feature tip is in the target’s ancestry, report the prior fast-forward, and finish its pending cleanup. Preserve that history. If the feature is already integrated but the method cannot be established, preserve recovery evidence and report the ambiguity. For an unmerged feature, resume preparation using the saved state and checkpointed documents.
+
+1. Account for task worktree and branch cleanup from the code stage, including any explicit retention choices. Confirm test passed for the current feature. Compare its recorded revision and evidence with the current tree, including uncommitted changes. Route behavioral changes and new findings through test. Checkpoint the spec and task evidence on the feature branch before removing it, so an interrupted closeout can retrieve it by commit ID. Record that ID.
+2. Use the spec, task evidence, and implementation to identify lasting architectural decisions. Follow the repository's ADR convention, defaulting to `docs/adr/`. For each decision record its context, choice, reasons, and consequences. Update an existing record if appropriate. If there is no such decision, proceed.
+3. Remove the root spec and the exact root task files identified as belonging to this feature, including superseded ones. Inspect ownership and preserve existing project documents and unrelated staging. Stage explicit changes, inspect the staged diff, and commit the finished feature and closeout changes. Record the resulting tip. Keep recovery evidence in the surviving checkout.
+
+## Synchronize the hierarchy
+
+Inventory affected local refs and registered worktrees. Identify ancestors shared by the feature stack, merge parents, and connected descendants whose parent commits will be rewritten. Keep the local target, unrelated refs, tags, and remote refs fixed. If the local target already is an ancestor and the graph needs no rewrite, proceed to validation.
+
+- Establish that affected worktrees are idle. Record branch-to-worktree associations, original tips, and staged, unstaged, and untracked state before changing refs. Preserve obstructing ignored files separately. Stop for ambiguous ownership or an unrelated operation in progress.
+- Create a self-contained `git bundle` of the affected named refs and local target in operation-owned scratch space. Check its heads against the recorded tips and verify/import it in an empty disposable repo before rewriting. For dirty affected checkouts, stash separately with untracked files included. Record each stash object ID and its originating checkout. Recheck live refs before the rewrite.
+- Use `git rebase --rebase-merges --no-update-refs` with explicit boundaries and move the inventoried refs deliberately. For a stack, rewrite the parent first, then transplant each child's exclusive history with `--onto <new-parent> <old-parent>`. For a merge graph, map each shared ancestor once and preserve the merge parents. Record the old-to-new mapping. Coordinate occupied branches through their own idle worktrees or detach and reattach them deliberately. Preserve branch aliases and intentional empty commits. Inspect unexpected drops and conflicts before continuing.
+- Verify the mapped parent relationships, shared ancestry, checkout associations, and feature changes. Restore each saved stash to its originating checkout with `git stash apply --index <object-id>`. Verify staged, unstaged, and untracked contents before dropping only that stash, checking its current selector against the saved object ID. Retain recovery material on partial failure.
+
+## Verify, merge, and close
+
+Rerun the relevant integrated checks against the rebased feature and checkpointed spec. If verification fails, recover the feature-owned spec and task files from the checkpoint, record the failing criteria, and resume the code and test stages. Refresh the checkpoint and evidence on the next closeout.
+
+1. After verification passes, save the verified feature tip and the target tip it was tested against in the surviving checkout. Confirm recovery and ongoing sessions can survive removal of the feature checkout. Relocate associated sessions with the available host controls and verify the destination when needed. Perform removal operations from a surviving checkout.
+2. Preserve unrelated target changes and their staging so the merge starts with a clean index. Recheck both refs, checkout identities, and active operations. If either tip moved, repeat preparation and validation. Require the saved target tip to be a strict ancestor of the verified feature tip. From the target checkout run `git merge --no-ff -m "Merge feature <feature-name>" <verified-feature-tip>`, including when a fast-forward is possible.
+3. Verify the new target HEAD. Its full parent list (`git show -s --format=%P <merge>`) must contain exactly the previous target tip followed by the verified feature tip. Compare the tree IDs of `<merge>^{tree}` and `<verified-feature-tip>^{tree}` for equality. Save the verified merge ID in the recovery record and surviving session, then restore and verify any preserved edits. If verification fails, retain the worktree, branch, and recovery evidence for diagnosis.
+4. Check for uncommitted, untracked, ignored, or recovery material and remaining sessions or writers in the feature worktree. Preserve unrelated material and honor explicit retention requests. Recheck the worktree registration and that its branch is still at the verified feature tip. When safe, remove only that worktree using `git worktree remove <path>` and verify its absence from the registered worktrees. If it must remain for recovery, retain the branch too.
+5. Recheck that the local feature ref matches the prepared tip, is integrated into the target, and has no checkout. Delete it with `git branch -d -- <feature>` and verify its absence. Respect a refusal. Keep operation-owned recovery artifacts until restoration and cleanup are verified, then remove them. Report the target, verified merge commit (or confirmed historical fast-forward), checks, and disposition of worktree and branch. If cleanup stopped after a successful merge, report the specific remaining step and retain the evidence needed to resume.

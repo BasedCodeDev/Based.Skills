@@ -13,7 +13,7 @@ Include the following in each task file.
 
 - A title, the feature identity, and the spec criterion IDs it covers.
 - The outcome to implement, boundaries of the change, and task-specific acceptance checks.
-- Blocking task IDs, or an explicit empty dependency list. Identify shared edit areas so make can coordinate writers.
-- Current status (`ready`, `in progress`, `blocked`, or `done`), progress notes, and space for actual verification results.
+- Blocking task IDs, or an explicit empty dependency list. Add a blocker when this task needs another task's integrated result. Record shared edit areas separately so the coordinator can verify their interaction at landing.
+- Current status (`ready`, `in progress`, `blocked`, or `done`), progress notes, and space for each attempt's branch, worktree, checks, and landed commit.
 
-Verify that all spec criteria are covered, each dependency names an existing task, and the graph has no cycles. A task with unfinished prerequisites is blocked. When refining a breakdown, keep valid completion evidence. Reopen tasks whose outcomes changed and record why. Identify obsolete tasks as superseded with a pointer to the replacement or spec change, preserving their history and removing stale dependency edges. Hand the runnable tasks and their dependencies to the make stage.
+Verify that all spec criteria are covered, each dependency names an existing task, and the graph has no cycles. A task becomes ready when all its prerequisites have landed on the feature branch. When refining a breakdown, keep valid completion evidence. Reopen tasks whose outcomes changed and record why. Identify obsolete tasks as superseded with a pointer to the replacement or spec change, preserving their history and removing stale dependency edges. Hand the runnable tasks and their dependencies to the code stage.

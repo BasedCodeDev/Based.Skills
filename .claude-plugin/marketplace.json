@@ -1,0 +1,11 @@
+{
+  "name": "based",
+  "owner": { "name": "Based Code" },
+  "plugins": [
+    {
+      "name": "based",
+      "source": "./",
+      "description": "Six skills for specifying, implementing, verifying, and merging a feature."
+    }
+  ]
+}
