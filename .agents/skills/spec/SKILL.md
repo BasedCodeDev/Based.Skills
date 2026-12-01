@@ -20,7 +20,7 @@ In each round, ask **every open decision that can be answered now**. Group two q
 
 Send the round directly as Markdown without a code fence or emojis. Start with a bold line in the form **Round N — Topic**, followed by a blank line and a two-column table headed **Decision** and **Recommendation**. Use the table even for a single question.
 
-Give each ready decision one row. Begin the decision cell with its bold, stable question ID and ask a question for which “yes” accepts your recommendation. Begin the recommendation cell with **Yes.** and give a brief practical reason. After the table, leave a blank line and give the reply instruction once. Number rounds from 1 and record the round number and open question IDs in the spec so the interview can resume.
+Give each ready decision one row. Begin the decision cell with its bold, stable question ID and ask a question for which “yes” accepts your recommendation. Begin the recommendation cell with **Yes.** and give a brief practical reason. After the table, leave a blank line and give the reply instruction once. Number rounds from 1. Before presenting a round, save its bold round title and complete Markdown table under **Pending round** in the root `SPEC.md`. Send that saved text verbatim, including every question ID, decision, and recommendation.
 
 **Round 1 — CSV exports**
 
@@ -39,8 +39,10 @@ For the CSV round above:
 
 ## Process answers and close
 
-Wait for a reply to the round. If the interview is interrupted first, resume with that round pending. When the user replies, apply their explicit choices, questions, and deferrals first. Accept the recommendation for each omitted row that still applies within the agreed scope. Keep questioned, deferred, or ambiguous decisions open under their original IDs. Present proposed scope expansions separately for explicit agreement.
+Wait for a reply. On resume, read the pending round from `SPEC.md` and use its exact rows to interpret the reply. If the user needs to see the round again, show the saved text. For an older spec containing only IDs, recover the exact table from the conversation or present a newly saved round and wait for a fresh reply. Apply explicit choices, questions, and deferrals first. Accept the recommendation for each omitted row that still applies within the agreed scope. Keep questioned, deferred, or ambiguous decisions open under their original IDs. Present proposed scope expansions separately for explicit agreement.
 
-Save explicit decisions and accepted defaults in `SPEC.md` and update the affected acceptance criteria **before presenting another round**. Recompute dependencies, drop obsolete questions, and assign fresh IDs to newly relevant choices. Include the accepted defaults in the final design summary.
+Record explicit decisions, accepted defaults, and still-open IDs in `SPEC.md` with the affected acceptance criteria. In that same update, retire the answered round before saving the next pending table. Recompute dependencies, drop obsolete questions, and assign fresh IDs to newly relevant choices. Include the accepted defaults in the final design summary.
 
-When every material choice is settled and the criteria can be checked, summarize the agreed behavior and ask the user to confirm that it captures their intent. Incorporate corrections and reopen any affected choices. Mark the spec ready for task breakdown once confirmed. An explicitly approved, fully specified design can go straight to handoff. On later revision, retain criterion IDs and flag tasks or verification evidence affected by the change.
+When every material choice is settled and the criteria can be checked, save the agreed scope, design, and acceptance criteria in `SPEC.md`, mark it as awaiting design approval, and present that summary to the user for confirmation. Accepting the last interview round moves the spec to this review. On resume, interpret the user's confirmation against the saved design. Incorporate corrections and reopen any affected choices.
+
+After the user explicitly approves the complete design, record the approval in `SPEC.md` and mark it ready for task breakdown. A complete design that the user has already explicitly approved can go straight to this handoff. If scope or acceptance criteria materially change, return the spec to review while retaining criterion IDs and flagging affected tasks and verification evidence.

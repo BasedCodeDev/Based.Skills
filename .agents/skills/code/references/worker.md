@@ -1,0 +1,5 @@
+# Implement one assigned task
+
+1. Set the working directory for every read, edit, check, and Git operation to the assigned absolute task worktree. Before writing, compare `git rev-parse --show-toplevel`, `git branch --show-current`, and `git rev-parse HEAD` with the assignment. On resume, compare HEAD with the coordinator's recorded progress. Report a mismatch to the coordinator before editing.
+2. Read the assigned task file and its criteria in the root `SPEC.md`. Implement the task and run its focused checks. Record the commands, outcomes, and any blockers in that task file. Leave the status in progress for the coordinator. If a design decision is missing, hand the question back to the coordinator.
+3. Inspect the staged diff, commit the verified implementation and evidence on the task branch, and check the working tree. Return the branch, absolute worktree path, commit ID, and check results. Report any outstanding changes or failures. Release the checkout and cease writing when you hand it back. The coordinator performs integration and cleanup.

@@ -1,0 +1,10 @@
+# Synchronize the hierarchy
+
+Inventory affected local refs and registered worktrees. Identify ancestors shared by the feature stack, merge parents, and connected descendants whose parent commits will be rewritten. Keep the local target, unrelated refs, tags, and remote refs fixed. If the local target already is an ancestor and the graph needs no rewrite, proceed to validation.
+
+- Establish that affected worktrees are idle. Record branch-to-worktree associations, original tips, and staged, unstaged, and untracked state before changing refs. Preserve obstructing ignored files separately. Stop for ambiguous ownership or an unrelated operation in progress.
+- Create a self-contained `git bundle` of the affected named refs and local target in operation-owned scratch space. Check its heads against the recorded tips and verify/import it in an empty disposable repo before rewriting. For dirty affected checkouts, stash separately with untracked files included. Record each stash object ID and its originating checkout. Recheck live refs before the rewrite.
+- Use `git rebase --rebase-merges --no-update-refs` with explicit boundaries and move the inventoried refs deliberately. For a stack, rewrite the parent first, then transplant each child's exclusive history with `--onto <new-parent> <old-parent>`. For a merge graph, map each shared ancestor once and preserve the merge parents. Record the old-to-new mapping. Coordinate occupied branches through their own idle worktrees or detach and reattach them deliberately. Preserve branch aliases and intentional empty commits. Inspect unexpected drops and conflicts before continuing.
+- Verify the mapped parent relationships, shared ancestry, checkout associations, and feature changes. Restore each saved stash to its originating checkout with `git stash apply --index <object-id>`. Verify staged, unstaged, and untracked contents before dropping only that stash, checking its current selector against the saved object ID. Retain recovery material on partial failure.
+
+Return to [Verify and merge](../SKILL.md#verify-and-merge) after verifying the rewritten graph and restored work.
