@@ -1,12 +1,12 @@
 ---
 name: spec
-description: Define one worktree feature through dependency-ordered interview rounds and save the agreed design in the root SPEC.md. Use for /spec or to refine an existing feature spec.
+description: Define one worktree feature through dependency-ordered interview rounds and save the agreed design in .aiproj/work/SPEC.md. Use for /spec or to refine an existing feature spec.
 ---
 # Specify the feature
 
-Identify the worktree root, feature branch, and local merge target. Start a new feature in a clean, dedicated worktree. On resume, read its root `SPEC.md` and numbered tasks first. Resolve any collision with an existing project document before writing.
+Identify the worktree root, feature branch, and local merge target. Start a new feature in a clean, dedicated worktree. Follow the [working file convention](references/working-files.md). On resume, read `.aiproj/work/SPEC.md` and the numbered tasks in that directory first.
 
-Keep one `SPEC.md` at the root. Record the feature, branch, target, user problem, scope, design decisions and reasons, and observable acceptance criteria with stable IDs. Keep unresolved questions distinct from agreed behavior. Update the spec as decisions are made.
+Keep one `SPEC.md` in `.aiproj/work/`. Record the feature, branch, target, user problem, scope, design decisions and reasons, and observable acceptance criteria with stable IDs. Keep unresolved questions distinct from agreed behavior. Update the spec as decisions are made.
 
 ## Choose the questions
 
@@ -20,7 +20,7 @@ In each round, ask **every open decision that can be answered now**. Group two q
 
 Send the round directly as Markdown without a code fence or emojis. Start with a bold line in the form **Round N — Topic**, followed by a blank line and a two-column table headed **Decision** and **Recommendation**. Use the table even for a single question.
 
-Give each ready decision one row. Begin the decision cell with its bold, stable question ID and ask a question for which “yes” accepts your recommendation. Begin the recommendation cell with **Yes.** and give a brief practical reason. After the table, leave a blank line and give the reply instruction once. Number rounds from 1. Before presenting a round, save its bold round title and complete Markdown table under **Pending round** in the root `SPEC.md`. Send that saved text verbatim, including every question ID, decision, and recommendation.
+Give each ready decision one row. Begin the decision cell with its bold, stable question ID and ask a question for which “yes” accepts your recommendation. Begin the recommendation cell with **Yes.** and give a brief practical reason. After the table, leave a blank line and give the reply instruction once. Number rounds from 1. Before presenting a round, save its bold round title and complete Markdown table under **Pending round** in `.aiproj/work/SPEC.md`. Send that saved text verbatim, including every question ID, decision, and recommendation.
 
 **Round 1 — CSV exports**
 
