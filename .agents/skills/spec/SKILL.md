@@ -8,6 +8,8 @@ Identify the worktree root, feature branch, and local merge target. Start a new 
 
 Keep one `SPEC.md` in `.aiproj/work/`. Record the feature, branch, target, user problem, scope, design decisions and reasons, and observable acceptance criteria with stable IDs. Keep unresolved questions distinct from agreed behavior. Update the spec as decisions are made.
 
+Use [termbase](../termbase/SKILL.md) to reuse existing vocabulary and capture terms settled in the interview. Commit settled termbase changes on the feature branch before handoff so task worktrees inherit them. Keep pending terminology questions in the interview round alongside other open design decisions.
+
 ## Choose the questions
 
 Map the decisions that could change what gets built or how the user will know it works. For each open choice, identify the earlier answer or missing fact it depends on. When a requirement sounds settled, try a concrete case where two reasonable interpretations produce different outcomes. Ask about that case if the distinction matters.

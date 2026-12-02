@@ -8,6 +8,7 @@
     "./.agents/skills/task",
     "./.agents/skills/code",
     "./.agents/skills/test",
-    "./.agents/skills/close"
+    "./.agents/skills/close",
+    "./.agents/skills/termbase"
   ]
 }

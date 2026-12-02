@@ -7,6 +7,8 @@ description: Turn a worktree's feature SPEC.md into numbered, independently veri
 
 Follow the [working file convention](../spec/references/working-files.md). Read `.aiproj/work/SPEC.md` and the numbered task files in the same directory. Confirm the spec describes this branch and resolves decisions needed for implementation. Complete missing design decisions through the spec stage before breaking down the affected work.
 
+Use the preferred terms in the worktree’s `.aiproj/TERMBASE.md` when present. Return material terminology conflicts to the spec interview.
+
 Cut the feature into small changes that each deliver an observable result through the relevant layers.
 
 ## Name task files

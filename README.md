@@ -1,6 +1,6 @@
 # based
 
-Six Codex skills for taking one feature from specification to local merge. Choose one way to make them available across projects for your user account.
+Seven Codex skills for taking one feature from specification to local merge. Choose one way to make them available across projects for your user account.
 
 ## Work from a live checkout
 
@@ -11,7 +11,7 @@ mkdir -p ~/.agents/skills
 ln -s ~/Work/Based.Skills ~/.agents/skills/based
 ```
 
-If `~/.agents/skills/based` already points to this checkout, setup is complete. Codex follows the repository's visible `skills/` link to the six skill directories. Edits take effect from the checkout. In a new Codex session, type `$` and select `based:based-code` for the complete workflow or `based:spec` for the interview alone.
+If `~/.agents/skills/based` already points to this checkout, setup is complete. Codex follows the repository's visible `skills/` link to the seven skill directories. Edits take effect from the checkout. In a new Codex session, type `$` and select `based:based-code` for the complete workflow or `based:spec` for the interview alone. Use `$based:termbase` to clarify or record project vocabulary in `.aiproj/TERMBASE.md`. The spec interview also captures agreed terms there for task authors, implementers, and reviewers.
 
 ## Install the packaged version
 
