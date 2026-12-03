@@ -1,10 +1,10 @@
 {
   "name": "based",
   "version": "0.1.0",
-  "description": "Take one feature from specification through verified local merge and worktree cleanup.",
+  "description": "Take one feature from scoping through verified local merge and worktree cleanup.",
   "skills": [
     "./.agents/skills/based-code",
-    "./.agents/skills/spec",
+    "./.agents/skills/scope",
     "./.agents/skills/task",
     "./.agents/skills/code",
     "./.agents/skills/test",

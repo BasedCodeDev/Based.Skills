@@ -1,13 +1,13 @@
 ---
 name: task
-description: Turn a worktree's feature SPEC.md into numbered, independently verifiable task files in dependency order. Use for /task or to reconcile existing tasks with a revised spec.
+description: Turn a worktree's feature SCOPE.md into numbered, independently verifiable task files in dependency order. Use for /task or to reconcile existing tasks with a revised scope document.
 ---
 
 # Break down the feature
 
-Follow the [working file convention](../spec/references/working-files.md). Read `.aiproj/work/SPEC.md` and the numbered task files in the same directory. Confirm the spec describes this branch and resolves decisions needed for implementation. Complete missing design decisions through the spec stage before breaking down the affected work.
+Resolve the scope document using the [working file convention](../scope/references/working-files.md), then read it and the numbered tasks. Confirm the scope document describes this branch and resolves decisions needed for implementation. Complete missing design decisions through the scope stage before breaking down the affected work.
 
-Use the preferred terms in the worktree’s `.aiproj/TERMBASE.md` when present. Return material terminology conflicts to the spec interview.
+Use the preferred terms in the worktree’s `.aiproj/TERMBASE.md` when present. Return material terminology conflicts to the scope interview.
 
 Cut the feature into small changes that each deliver an observable result through the relevant layers.
 
@@ -19,9 +19,9 @@ Read both descriptive filenames and existing `TASK-<number>.md` files. Use the n
 
 Include the following in each task file.
 
-- A title, the feature identity, and the spec criterion IDs it covers.
+- A title, the feature identity, and the scope document criterion IDs it covers.
 - The outcome to implement, boundaries of the change, and task-specific acceptance checks.
 - Blocking task IDs, or an explicit empty dependency list. Add a blocker when this task needs another task's integrated result. Record shared edit areas separately so the coordinator can verify their interaction at landing.
 - Current status (`ready`, `in progress`, `blocked`, or `done`), progress notes, and space for each attempt's branch, worktree, checks, and landed commit.
 
-Verify that all spec criteria are covered, each dependency names an existing task, and the graph has no cycles. A task becomes ready when all its prerequisites have landed on the feature branch. When refining a breakdown, keep valid completion evidence. Reopen tasks whose outcomes changed and record why. Identify obsolete tasks as superseded with a pointer to the replacement or spec change, preserving their history and removing stale dependency edges. Hand the runnable tasks and their dependencies to the code stage.
+Verify that all scope document criteria are covered, each dependency names an existing task, and the graph has no cycles. A task becomes ready when all its prerequisites have landed on the feature branch. When refining a breakdown, keep valid completion evidence. Reopen tasks whose outcomes changed and record why. Identify obsolete tasks as superseded with a pointer to the replacement or scope document change, preserving their history and removing stale dependency edges. Hand the runnable tasks and their dependencies to the code stage.

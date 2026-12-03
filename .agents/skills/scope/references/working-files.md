@@ -1,6 +1,12 @@
 # Feature working files
 
-Each feature worktree keeps its authoritative spec and numbered tasks in `.aiproj/work/`, relative to its own Git worktree root. Use that directory for discovery. Leave root-level specs and tasks alone, including when no working spec exists. A task worktree holds copies of the feature spec and only its assigned task.
+Each feature worktree keeps its authoritative `SCOPE.md` and numbered tasks in `.aiproj/work/`, relative to its own Git worktree root. Use only that directory for discovery. Leave root-level specs, scope documents, and tasks alone. A task worktree holds a copy of the scope document and only its assigned task.
+
+## Find and migrate the scope document
+
+1. Check for both `.aiproj/work/SCOPE.md` and `.aiproj/work/SPEC.md`. If both names exist, preserve both, report the conflict, and stop until the authoritative file is established. Treat symlinks, including dangling ones, and non-regular files at either path as collisions. If only `SCOPE.md` exists, use it. If neither exists, the feature has no working scope document. Scope creates `SCOPE.md` for new work after preparing the directory.
+2. If only the legacy `SPEC.md` exists, read it as the scope document. On the first writable feature-stage invocation, perform the directory, ownership, and exclusion checks below for both paths. Confirm that no writer is using the old path. Rename the file in place without overwriting the destination and verify that only `SCOPE.md` remains and its contents are identical. This preserves recorded approval, pending rounds, and criterion IDs. Apply the usual approval rules to the document's contents.
+3. Name new worker copies `SCOPE.md`. Resume existing worker assignments and closeouts from their recorded, verified paths. Keep those copies and recovery records under their recorded names.
 
 ## Prepare the directory
 

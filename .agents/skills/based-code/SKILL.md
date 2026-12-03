@@ -11,21 +11,21 @@ An invocation requests the full workflow, including the local merge and cleanup.
 
 Identify the feature branch, its worktree, and its local target. Start new work in a clean feature worktree. On resume, identify existing feature work and check for closeout evidence in the surviving checkout. If the feature has already merged and cleanup is pending, resume its existing goal at close.
 
-Follow the [working file convention](../spec/references/working-files.md) and read the feature worktree’s `.aiproj/work/SPEC.md` if present. If it contains a complete design and the user's prior approval covers the current scope and acceptance criteria, use it as the approved design and go directly to goal setup. Approval from a previous standalone spec session counts.
+Resolve the feature worktree’s scope document using the [working file convention](../scope/references/working-files.md). Read it if present. If it contains a complete design and the user's prior approval covers the current scope and acceptance criteria, use it as the approved design and go directly to goal setup. Approval from a previous standalone Scope session counts.
 
-If the spec is missing, incomplete, awaiting approval, or materially changed since approval, use [spec](../spec/SKILL.md) to start or resume the interview or final review. Accepting an interview round resolves the decisions in that round. Wait for approval of the complete design before creating a goal or beginning task breakdown.
+If the scope document is missing, incomplete, awaiting approval, or materially changed since approval, use [scope](../scope/SKILL.md) to start or resume the interview or final review. Accepting an interview round resolves the decisions in that round. Wait for approval of the complete design before creating a goal or beginning task breakdown.
 
 ## Start or resume the goal
 
-Once the spec records approval and is ready for task breakdown, read the host's current goal. Reuse an existing goal for this feature, including one started under the earlier workflow. If goal support is unavailable or another active goal occupies the slot, report the blocker and preserve the approved spec for resumption. Otherwise create one goal before running task. Write the objective from the approved behavior, verified integration into the named local target, and closure of the feature worktree. Preserve any user-specified budget.
+Once the scope document records approval and is ready for task breakdown, read the host's current goal. Reuse an existing goal for this feature, including one started under the earlier workflow. If goal support is unavailable or another active goal occupies the slot, report the blocker and preserve the approved scope document for resumption. Otherwise create one goal before running task. Write the objective from the approved behavior, verified integration into the named local target, and closure of the feature worktree. Preserve any user-specified budget.
 
-Keep the same goal through implementation, repairs, later design review, and resumed sessions. Observe the host's rules for goal status, pauses, and blockers. Reconcile task-attempt records with registered worktrees, branch ancestry, and check evidence before redispatch. Inspect the spec, tasks, and Git changes to find the earliest unfinished stage. For example, a completed task whose implementation is missing needs repair.
+Keep the same goal through implementation, repairs, later design review, and resumed sessions. Observe the host's rules for goal status, pauses, and blockers. Reconcile task-attempt records with registered worktrees, branch ancestry, and check evidence before redispatch. Inspect the scope document, tasks, and Git changes to find the earliest unfinished stage. For example, a completed task whose implementation is missing needs repair.
 
 ## Run the remaining stages
 
 Use each sibling skill's instructions directly, in this order.
 
-1. [Task](../task/SKILL.md) maps the spec to numbered task files in `.aiproj/work/`. Check for missing coverage and dependency cycles before dispatch.
+1. [Task](../task/SKILL.md) maps the scope document to numbered task files in `.aiproj/work/`. Check for missing coverage and dependency cycles before dispatch.
 2. [Code](../code/SKILL.md) dispatches ready tasks to separate worktrees from the existing feature branch. The coordinator rebases, verifies, and fast-forwards each task onto that branch, then cleans up its worktree and branch. Advance when all current tasks have landed.
 3. [Test](../test/SKILL.md) reviews and checks the integrated feature in coordinated mode. On a failed verdict, send its reopened tasks to code, then repeat test on the integrated repairs. Keep advancing independent work while a specific task is blocked.
 4. [Close](../close/SKILL.md) records architectural decisions, verifies the rebased feature, and creates one merge commit on the local target, then removes the merged feature worktree and branch. Invoke it as part of this goal once verification passes.

@@ -5,7 +5,7 @@
     {
       "name": "based",
       "source": "./",
-      "description": "Seven skills for managing project terminology and taking a feature from specification to merge."
+      "description": "Seven skills for managing project terminology and scoping, implementing, verifying, and merging a feature."
     }
   ]
 }
