@@ -31,13 +31,13 @@ Give each ready decision one row. Begin the decision cell with its bold, stable 
 | **Q1.** Should the CSV respect active filters? | **Yes.** Someone viewing overdue invoices can export exactly that set. |
 | **Q2.** Should exports run only on demand in this release? | **Yes.** The billing team can export when needed while we defer scheduling. |
 
-Reply with any changes or questions. I’ll accept the other in-scope recommendations. Say “continue” to accept the whole round.
+Reply with any changes or questions. I’ll accept the other in-scope recommendations. Reply **“y”** to accept the whole round.
 
 For the CSV round above:
 
 - “Q2 — include scheduling” accepts filtered exports by default and explicitly adds scheduling. Ask the newly relevant scheduling questions next.
 - “Hold Q2” accepts filtered exports by default and leaves Q2 open under its original ID.
-- “Continue” accepts filtered, on-demand exports. Drop the scheduling questions.
+- **“y”** accepts filtered, on-demand exports. Drop the scheduling questions.
 
 ## Process answers and close
 
