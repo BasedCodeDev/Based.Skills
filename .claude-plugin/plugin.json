@@ -4,7 +4,7 @@
   "description": "Take one feature from scoping through verified local merge and worktree cleanup.",
   "skills": [
     "./.agents/skills/based-code",
-    "./.agents/skills/scope",
+    "./.agents/skills/design",
     "./.agents/skills/task",
     "./.agents/skills/code",
     "./.agents/skills/test",

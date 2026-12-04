@@ -11,9 +11,9 @@ An invocation requests the full workflow, including the local merge and cleanup.
 
 Identify the feature branch, its worktree, and its local target. Start new work in a clean feature worktree. On resume, identify existing feature work and check for closeout evidence in the surviving checkout. If the feature has already merged and cleanup is pending, resume its existing goal at close.
 
-Resolve the feature worktree’s scope document using the [working file convention](../scope/references/working-files.md). Read it if present. If it contains a complete design and the user's prior approval covers the current scope and acceptance criteria, use it as the approved design and go directly to goal setup. Approval from a previous standalone Scope session counts.
+Resolve the feature worktree’s scope document using the [working file convention](../design/references/working-files.md). Read it if present. If it contains a complete design and the user's prior approval covers the current scope and acceptance criteria, use it as the approved design and go directly to goal setup. Approval from a previous standalone Design session counts.
 
-If the scope document is missing, incomplete, awaiting approval, or materially changed since approval, use [scope](../scope/SKILL.md) to start or resume the interview or final review. Accepting an interview round resolves the decisions in that round. Wait for approval of the complete design before creating a goal or beginning task breakdown.
+If the scope document is missing, incomplete, awaiting approval, or materially changed since approval, use [design](../design/SKILL.md) to start or resume the interview or final review. Accepting an interview round resolves the decisions in that round. Wait for approval of the complete design before creating a goal or beginning task breakdown.
 
 ## Start or resume the goal
 

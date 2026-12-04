@@ -5,9 +5,9 @@ description: Verify a completed worktree feature against its scope document and 
 
 # Verify the integrated feature
 
-Resolve the scope document using the [working file convention](../scope/references/working-files.md), then read it and the numbered task files. Identify the local target and the feature branch. Pin the target and feature commit IDs. Review the complete committed feature diff from their merge base, then inspect staged, unstaged, and untracked feature changes. Account for the whole implementation under review. Treat unfinished implementation as an outstanding finding.
+Resolve the scope document using the [working file convention](../design/references/working-files.md), then read it and the numbered task files. Identify the local target and the feature branch. Pin the target and feature commit IDs. Review the complete committed feature diff from their merge base, then inspect staged, unstaged, and untracked feature changes. Account for the whole implementation under review. Treat unfinished implementation as an outstanding finding.
 
-Use `.aiproj/TERMBASE.md` when present to interpret criteria and describe findings. Refer conflicting meanings that affect acceptance to the scope interview.
+Use `.aiproj/TERMBASE.md` when present to interpret criteria and describe findings. Refer conflicting meanings that affect acceptance to the design interview.
 
 1. Trace each scope document criterion to the implemented behavior and evidence. Check interactions across tasks, failure paths, and existing callers. Also review the change against repository conventions and existing architectural decisions.
 2. Discover the project's documented checks and CI commands. Run the applicable integrated tests, build, lint, and type checks. For criteria that need observation outside an automated suite, exercise the behavior and record the actual result. A required check that could not run remains outstanding.

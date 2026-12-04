@@ -1,8 +1,8 @@
 ---
-name: scope
-description: Define a feature’s scope, design, and acceptance criteria through dependency-ordered interview rounds. Save the agreed design in .aiproj/work/SCOPE.md. Use for /scope or to refine an existing feature scope.
+name: design
+description: Define a feature’s scope, design, and acceptance criteria through dependency-ordered interview rounds. Save the agreed design in .aiproj/work/SCOPE.md. Use for /design or to refine an existing feature scope.
 ---
-# Scope the feature
+# Design the feature
 
 Identify the worktree root, feature branch, and local merge target. Start a new feature in a clean, dedicated worktree. Resolve the scope document using the [working file convention](references/working-files.md). On resume, read that document and the numbered tasks first.
 

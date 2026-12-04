@@ -5,9 +5,9 @@ description: Turn a worktree's feature SCOPE.md into numbered, independently ver
 
 # Break down the feature
 
-Resolve the scope document using the [working file convention](../scope/references/working-files.md), then read it and the numbered tasks. Confirm the scope document describes this branch and resolves decisions needed for implementation. Complete missing design decisions through the scope stage before breaking down the affected work.
+Resolve the scope document using the [working file convention](../design/references/working-files.md), then read it and the numbered tasks. Confirm the scope document describes this branch and resolves decisions needed for implementation. Complete missing design decisions through the design stage before breaking down the affected work.
 
-Use the preferred terms in the worktree’s `.aiproj/TERMBASE.md` when present. Return material terminology conflicts to the scope interview.
+Use the preferred terms in the worktree’s `.aiproj/TERMBASE.md` when present. Return material terminology conflicts to the design interview.
 
 Cut the feature into small changes that each deliver an observable result through the relevant layers.
 
