@@ -7,6 +7,10 @@ description: Implement numbered feature tasks in isolated Git worktrees. Use for
 
 Use the existing feature branch as the integration branch. Each task attempt gets its own local branch, linked worktree, and index. This applies to a single ready task, sequential dependency chains, and repairs. Invoking this stage, directly or through the full workflow, requests creation of the task worktrees, worker commits, local task fast-forwards, and cleanup. The coordinator owns dispatch and all writes to the feature branch. A worker's integration target is the feature branch.
 
+## Pick up a completed design
+
+When the user requests code for a completed design, read the saved scope and record their instruction as approval, including when resuming a scope marked as awaiting approval. If material choices are still open, resume [design](../design/SKILL.md). Before dispatch, use [task](../task/SKILL.md) to create a missing breakdown or reconcile tasks with the approved criteria.
+
 ## Dispatch ready tasks
 
 1. Resolve the feature checkout’s scope document using the [working file convention](../design/references/working-files.md). Read it, the current tasks, feature status, and `git worktree list --porcelain`. Recognize [both supported task filename formats](../task/SKILL.md#name-task-files). The feature records are authoritative and the coordinator owns their updates. Resolve tasks by numeric ID and use each discovered filename for assignment and updates. Skip superseded tasks. Count a prerequisite as complete when its verified work is on the feature branch. Preserve completed work from earlier runs. Reconcile pre-existing edits and live workers before dispatch. Identify which unfinished changes belong to which task. Preserve their staged, unstaged, and untracked state before touching them. If ownership is unclear, resolve it with the user.

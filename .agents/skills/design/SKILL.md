@@ -4,7 +4,15 @@ description: Define a feature’s scope, design, and acceptance criteria through
 ---
 # Design the feature
 
-Identify the worktree root, feature branch, and local merge target. Start a new feature in a clean, dedicated worktree. Resolve the scope document using the [working file convention](references/working-files.md). On resume, read that document and the numbered tasks first.
+## Select the feature worktree
+
+Before writing design files or presenting the first round, identify the local merge target and inspect `git worktree list --porcelain`. Reuse a dedicated worktree the user prepared for this feature. On resume, match the requested feature to its registered checkout using the branch and saved scope, even when invoked from another checkout.
+
+Invoking design for new work authorizes creating the feature worktree. If none was prepared, run `git worktree add -b <feature-branch> <feature-path> <local-target>`. Use a short feature-derived name and the repository's worktree directory (default `.worktrees/` under the main checkout). Choose an unused branch and path on collision. Leave uncommitted changes in their original checkout.
+
+Enter the selected checkout and verify its root and branch with `git rev-parse --show-toplevel` and `git branch --show-current`. Move the active conversation there when the host supports session relocation. In every host, use the verified root as the working directory for subsequent commands and resolve file paths against it. If the checkout cannot be created or verified, report the blocker before writing design files.
+
+Resolve the scope document using the [working file convention](references/working-files.md). On resume, read that document and the numbered tasks first.
 
 Keep one `SCOPE.md` in `.aiproj/work/`. Record the feature, branch, target, user problem, scope, design decisions and reasons, and observable acceptance criteria with stable IDs. Keep unresolved questions distinct from agreed behavior. Update the scope document as decisions are made.
 
@@ -45,6 +53,8 @@ Wait for a reply. On resume, read the pending round from the resolved scope docu
 
 Record explicit decisions, accepted defaults, and still-open IDs in `SCOPE.md` with the affected acceptance criteria. In that same update, retire the answered round before saving the next pending table. Recompute dependencies, drop obsolete questions, and assign fresh IDs to newly relevant choices. Include the accepted defaults in the final design summary.
 
-When every material choice is settled and the criteria can be checked, save the agreed scope, design, and acceptance criteria in `SCOPE.md`, mark it as awaiting design approval, and present that summary to the user for confirmation. Accepting the last interview round moves the scope document to this review. On resume, interpret the user's confirmation against the saved design. Incorporate corrections and reopen any affected choices.
+When every material choice is settled and the criteria can be checked, save the agreed scope, design, and acceptance criteria in `SCOPE.md`. Present the summary and end with this exact line:
 
-After the user explicitly approves the complete design, record the approval in `SCOPE.md` and mark it ready for task breakdown. A complete design that the user has already explicitly approved can go straight to this handoff. If scope or acceptance criteria materially change, return the scope document to review while retaining criterion IDs and flagging affected tasks and verification evidence.
+Enter **“$based:code”** to proceed.
+
+The user's instruction to use code approves the saved design. Incorporate corrections and reopen any affected choices. If scope or acceptance criteria materially change, return the scope document to review while retaining criterion IDs and flagging affected tasks and verification evidence.
